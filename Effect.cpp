@@ -1,6 +1,6 @@
 #include "Effect.h"
 
-Effect::Effect(int pixelsTotal, Adafruit_NeoPixel &strip): strip(strip) {
+Effect::Effect(int pixelsTotal, Adafruit_NeoPixel strip): strip(strip) {
   length = pixelsTotal;
   pixels = new uint32_t[pixelsTotal];
   for (int i = 0; i < pixelsTotal; i++) {

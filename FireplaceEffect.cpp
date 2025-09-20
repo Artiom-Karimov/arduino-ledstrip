@@ -1,6 +1,6 @@
 #include "FireplaceEffect.h"
 
-FireplaceEffect::FireplaceEffect(int pixelsTotal, Adafruit_NeoPixel &strip) : Effect(pixelsTotal, strip)
+FireplaceEffect::FireplaceEffect(int pixelsTotal, Adafruit_NeoPixel strip) : Effect(pixelsTotal, strip)
 {
 }
 

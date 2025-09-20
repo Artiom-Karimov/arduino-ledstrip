@@ -8,7 +8,7 @@
 class FreezeEffect : public Effect
 {
 public:
-  FreezeEffect(int pixelsTotal, Adafruit_NeoPixel &strip);
+  FreezeEffect(int pixelsTotal, Adafruit_NeoPixel strip);
   void step() override;
   void mode() override;
 

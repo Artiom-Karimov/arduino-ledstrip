@@ -11,7 +11,7 @@
 class FireplaceEffect : public Effect
 {
 public:
-  FireplaceEffect(int pixelsTotal, Adafruit_NeoPixel &strip);
+  FireplaceEffect(int pixelsTotal, Adafruit_NeoPixel strip);
   void step() override;
   void mode() override;
 

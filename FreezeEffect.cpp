@@ -1,6 +1,6 @@
 #include "FreezeEffect.h"
 
-FreezeEffect::FreezeEffect(int pixelsTotal, Adafruit_NeoPixel &strip) : Effect(pixelsTotal, strip) {
+FreezeEffect::FreezeEffect(int pixelsTotal, Adafruit_NeoPixel strip) : Effect(pixelsTotal, strip) {
   currentMode = 0;
 }
 
