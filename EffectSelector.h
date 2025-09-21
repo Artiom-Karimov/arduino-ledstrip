@@ -1,0 +1,39 @@
+#ifndef EFFECT_H
+#define EFFECT_H
+#include "Effect.h"
+#endif
+
+#ifndef STRIP_CONTROLLER_H
+#define STRIP_CONTROLLER_H
+#include "StripController.h"
+#endif
+
+#ifndef FIREPLACE_EFFECT_H
+#define FIREPLACE_EFFECT_H
+#include "FireplaceEffect.h"
+#endif
+
+#ifndef FREEZE_EFFECT_H
+#define FREEZE_EFFECT_H
+#include "FreezeEffect.h"
+#endif
+
+#define FIREPLACE_INDEX 0
+#define FREEZE_INDEX 1
+#define FREEZE_TWO_INDEX 2
+#define MAX_INDEX FREEZE_TWO_INDEX
+
+class EffectSelector : public Effect {
+  public:
+    EffectSelector(StripController &stripController);
+    ~EffectSelector();
+    void next();
+    void step() override;
+    void mode() override;
+
+  private:
+    StripController strip;
+    Effect *effect;
+    uint8_t currentEffect;
+    void select(uint8_t index);
+};

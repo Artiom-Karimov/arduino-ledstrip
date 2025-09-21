@@ -1,6 +1,6 @@
 #include "FireplaceEffect.h"
 
-FireplaceEffect::FireplaceEffect(StripController stripController) : Effect(), strip(stripController)
+FireplaceEffect::FireplaceEffect(StripController &stripController) : Effect(), strip(stripController)
 {
   length = stripController.getLength();
 }

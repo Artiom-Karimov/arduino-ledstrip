@@ -16,7 +16,7 @@
 class FireplaceEffect : public Effect
 {
 public:
-  FireplaceEffect(StripController stripController);
+  FireplaceEffect(StripController &stripController);
   void step() override;
   void mode() override;
 

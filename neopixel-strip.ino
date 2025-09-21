@@ -3,18 +3,15 @@
 #include <Adafruit_NeoPixel.h>
 #endif
 
-#ifndef EFFECT_H
-#define EFFECT_H
-#include "Effect.h"
+#ifndef EFFECT_SELECTOR_H
+#define EFFECT_SELECTOR_H
+#include "EffectSelector.h"
 #endif
 
 #ifndef STRIP_CONTROLLER_H
 #define STRIP_CONTROLLER_H
 #include "StripController.h"
 #endif
-
-#include "FireplaceEffect.h"
-#include "FreezeEffect.h"
 
 #define STRIP_PIN 3
 #define LEDS_COUNT 30
@@ -24,15 +21,22 @@
 
 Adafruit_NeoPixel strip = Adafruit_NeoPixel(LEDS_COUNT, STRIP_PIN, NEO_GRB + NEO_KHZ800);
 StripController controller = StripController(strip);
-FireplaceEffect fireplace = FireplaceEffect(controller);
-// FreezeEffect freeze = FreezeEffect(LEDS_COUNT, strip);
+EffectSelector effects = EffectSelector(controller);
 
+int counter = 0;
 
 void setup() {
   strip.begin();
 }
 
 void loop() {
-  fireplace.step();
+  counter += 1;
+  if (counter > 100) {
+    counter = 0;
+    effects.next();
+  }
+
+
+  effects.step();
   delay(20);
 }
