@@ -17,26 +17,50 @@
 #define LEDS_COUNT 30
 #define EFFECTS_TOTAL 2
 
+#define EFFECT_BUTTON 2
+#define MODE_BUTTON 4
+#define AUX_BUTTON 7
+
 // sudo setfacl -m u:artiom:rw /dev/ttyACM0
 
 Adafruit_NeoPixel strip = Adafruit_NeoPixel(LEDS_COUNT, STRIP_PIN, NEO_GRB + NEO_KHZ800);
 StripController controller = StripController(strip);
 EffectSelector effects = EffectSelector(controller);
 
-int counter = 0;
+int effectButtonState = HIGH;
+int modeButtonState = HIGH;
 
 void setup() {
   strip.begin();
+  pinMode(EFFECT_BUTTON, INPUT_PULLUP);
+  pinMode(MODE_BUTTON, INPUT_PULLUP);
 }
 
 void loop() {
-  counter += 1;
-  if (counter > 100) {
-    counter = 0;
-    effects.next();
-  }
-
-
+  readEffectButton();
+  readModeButton();
   effects.step();
   delay(20);
+}
+
+void readEffectButton() {
+  int state = digitalRead(EFFECT_BUTTON);
+  if (state == effectButtonState) return;
+
+  effectButtonState = state;
+  if (state == LOW) {
+    effects.next();
+  }
+}
+
+void readModeButton() {
+  int state = digitalRead(MODE_BUTTON);
+  if (state == modeButtonState)
+    return;
+
+  modeButtonState = state;
+  if (state == LOW)
+  {
+    effects.mode();
+  }
 }
