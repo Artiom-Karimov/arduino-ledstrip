@@ -1,6 +1,8 @@
 #include "FreezeEffect.h"
 
-FreezeEffect::FreezeEffect(int pixelsTotal, Adafruit_NeoPixel strip) : Effect(pixelsTotal, strip) {
+FreezeEffect::FreezeEffect(StripController &stripController) : Effect(), strip(stripController)
+{
+  length = strip.getLength();
   currentMode = 0;
 }
 
@@ -17,9 +19,9 @@ const uint8_t FreezeEffect::modes[FREEZE_MODES][3] = {
 
 void FreezeEffect::step() {
   for (int i = 0; i < length; i++) {
-    pixels[i] = strip.Color(modes[currentMode][0], modes[currentMode][1], modes[currentMode][2]);
+    strip.set(i, modes[currentMode][0], modes[currentMode][1], modes[currentMode][2]);
   }
-  apply();
+  strip.show();
 }
 
 void FreezeEffect::mode() {

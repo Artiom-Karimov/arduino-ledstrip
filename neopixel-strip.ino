@@ -1,5 +1,20 @@
+#ifndef ADAFRUIT_NEO_PIXEL_H
+#define ADAFRUIT_NEO_PIXEL_H
 #include <Adafruit_NeoPixel.h>
+#endif
+
+#ifndef EFFECT_H
+#define EFFECT_H
+#include "Effect.h"
+#endif
+
+#ifndef STRIP_CONTROLLER_H
+#define STRIP_CONTROLLER_H
+#include "StripController.h"
+#endif
+
 #include "FireplaceEffect.h"
+#include "FreezeEffect.h"
 
 #define STRIP_PIN 3
 #define LEDS_COUNT 30
@@ -8,8 +23,10 @@
 // sudo setfacl -m u:artiom:rw /dev/ttyACM0
 
 Adafruit_NeoPixel strip = Adafruit_NeoPixel(LEDS_COUNT, STRIP_PIN, NEO_GRB + NEO_KHZ800);
+StripController controller = StripController(strip);
+FireplaceEffect fireplace = FireplaceEffect(controller);
+// FreezeEffect freeze = FreezeEffect(LEDS_COUNT, strip);
 
-FireplaceEffect fireplace = FireplaceEffect(LEDS_COUNT, strip);
 
 void setup() {
   strip.begin();
