@@ -13,15 +13,20 @@
 #include "FireplaceEffect.h"
 #endif
 
+#ifndef FLOW_EFFECT_H
+#define FLOW_EFFECT_H
+#include "FlowEffect.h"
+#endif
+
 #ifndef FREEZE_EFFECT_H
 #define FREEZE_EFFECT_H
 #include "FreezeEffect.h"
 #endif
 
 #define FIREPLACE_INDEX 0
-#define FREEZE_INDEX 1
-#define FREEZE_TWO_INDEX 2
-#define MAX_INDEX FREEZE_TWO_INDEX
+#define FLOW_INDEX 1
+#define FREEZE_INDEX 2
+#define MAX_INDEX FREEZE_INDEX
 
 class EffectSelector : public Effect {
   public:

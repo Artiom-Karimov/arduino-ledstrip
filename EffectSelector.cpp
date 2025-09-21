@@ -24,6 +24,9 @@ void EffectSelector::select(uint8_t index) {
   case FIREPLACE_INDEX:
     effect = new FireplaceEffect(strip);
     break;
+  case FLOW_INDEX:
+    effect = new FlowEffect(strip);
+    break;
   case FREEZE_INDEX:
   default:
     effect = new FreezeEffect(strip);
