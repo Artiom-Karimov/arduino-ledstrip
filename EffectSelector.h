@@ -23,10 +23,16 @@
 #include "FreezeEffect.h"
 #endif
 
+#ifndef RANDOM_JUMP_EFFECT_H
+#define RANDOM_JUMP_EFFECT_H
+#include "RandomJumpEffect.h"
+#endif
+
 #define FIREPLACE_INDEX 0
 #define FLOW_INDEX 1
 #define FREEZE_INDEX 2
-#define MAX_INDEX FREEZE_INDEX
+#define RANDOM_JUMP_INDEX 3
+#define MAX_INDEX RANDOM_JUMP_INDEX
 
 class EffectSelector : public Effect {
   public:
@@ -35,6 +41,7 @@ class EffectSelector : public Effect {
     void next();
     void step() override;
     void mode() override;
+    void aux() override;
 
   private:
     StripController strip;

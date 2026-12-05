@@ -14,8 +14,7 @@
 #endif
 
 #define STRIP_PIN 3
-#define LEDS_COUNT 30
-#define EFFECTS_TOTAL 2
+#define LEDS_COUNT 19
 
 #define EFFECT_BUTTON 2
 #define MODE_BUTTON 4
@@ -29,16 +28,19 @@ EffectSelector effects = EffectSelector(controller);
 
 int effectButtonState = HIGH;
 int modeButtonState = HIGH;
+int auxButtonState = HIGH;
 
 void setup() {
   strip.begin();
   pinMode(EFFECT_BUTTON, INPUT_PULLUP);
   pinMode(MODE_BUTTON, INPUT_PULLUP);
+  pinMode(AUX_BUTTON, INPUT_PULLUP);
 }
 
 void loop() {
   readEffectButton();
   readModeButton();
+  readAuxButton();
   effects.step();
   delay(20);
 }
@@ -62,5 +64,17 @@ void readModeButton() {
   if (state == LOW)
   {
     effects.mode();
+  }
+}
+
+void readAuxButton() {
+  int state = digitalRead(AUX_BUTTON);
+  if (state == auxButtonState)
+    return;
+
+  auxButtonState = state;
+  if (state == LOW)
+  {
+    effects.aux();
   }
 }

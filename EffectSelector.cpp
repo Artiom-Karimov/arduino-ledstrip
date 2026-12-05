@@ -3,8 +3,8 @@
 EffectSelector::EffectSelector(StripController &stripController) : Effect(), strip(stripController)
 {
   effect = new FireplaceEffect(strip);
-  currentEffect = FIREPLACE_INDEX;
-  select(FIREPLACE_INDEX);
+  currentEffect = FLOW_INDEX;
+  select(FLOW_INDEX);
 }
 
 EffectSelector::~EffectSelector() {
@@ -12,7 +12,7 @@ EffectSelector::~EffectSelector() {
 }
 
 void EffectSelector::next() {
-  currentEffect = (currentEffect + 1) % MAX_INDEX;
+  currentEffect = (currentEffect + 1) % (MAX_INDEX + 1);
   select(currentEffect);
 }
 
@@ -28,8 +28,11 @@ void EffectSelector::select(uint8_t index) {
     effect = new FlowEffect(strip);
     break;
   case FREEZE_INDEX:
-  default:
     effect = new FreezeEffect(strip);
+    break;
+  case RANDOM_JUMP_INDEX:
+  default:
+    effect = new RandomJumpEffect(strip);
     break;
   }
 }
@@ -40,4 +43,8 @@ void EffectSelector::step() {
 
 void EffectSelector::mode() {
   effect->mode();
+}
+
+void EffectSelector::aux() {
+  effect->aux();
 }
