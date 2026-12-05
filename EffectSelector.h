@@ -28,11 +28,17 @@
 #include "RandomJumpEffect.h"
 #endif
 
+#ifndef BEAT_EFFECT_H
+#define BEAT_EFFECT_H
+#include "BeatEffect.h"
+#endif
+
 #define FIREPLACE_INDEX 0
 #define FLOW_INDEX 1
 #define FREEZE_INDEX 2
 #define RANDOM_JUMP_INDEX 3
-#define MAX_INDEX RANDOM_JUMP_INDEX
+#define BEAT_INDEX 4
+#define MAX_INDEX BEAT_INDEX
 
 class EffectSelector : public Effect {
   public:
@@ -44,7 +50,7 @@ class EffectSelector : public Effect {
     void aux() override;
 
   private:
-    StripController strip;
+    StripController &strip;
     Effect *effect;
     uint8_t currentEffect;
     void select(uint8_t index);

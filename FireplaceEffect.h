@@ -21,7 +21,7 @@ public:
   void mode() override;
 
 protected:
-  StripController strip;
+  StripController &strip;
   uint16_t length;
   uint8_t currentMode;
   void setNewColor(uint16_t index);

@@ -1,9 +1,8 @@
 #include "EffectSelector.h"
 
-EffectSelector::EffectSelector(StripController &stripController) : Effect(), strip(stripController)
+EffectSelector::EffectSelector(StripController &stripController)
+    : Effect(), strip(stripController), effect(nullptr), currentEffect(FLOW_INDEX)
 {
-  effect = new FireplaceEffect(strip);
-  currentEffect = FLOW_INDEX;
   select(FLOW_INDEX);
 }
 
@@ -31,8 +30,11 @@ void EffectSelector::select(uint8_t index) {
     effect = new FreezeEffect(strip);
     break;
   case RANDOM_JUMP_INDEX:
-  default:
     effect = new RandomJumpEffect(strip);
+    break;
+  case BEAT_INDEX:
+  default:
+    effect = new BeatEffect(strip);
     break;
   }
 }

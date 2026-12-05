@@ -18,6 +18,9 @@ const uint8_t FreezeEffect::modes[FREEZE_MODES][3] = {
 };
 
 void FreezeEffect::step() {
+  if (shouldSkipSlow())
+    return;
+
   for (int i = 0; i < length; i++) {
     strip.set(i, modes[currentMode][0], modes[currentMode][1], modes[currentMode][2]);
   }

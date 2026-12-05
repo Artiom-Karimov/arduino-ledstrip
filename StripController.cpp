@@ -3,7 +3,7 @@
 StripController::StripController(Adafruit_NeoPixel &neopixel) : strip(neopixel)
 {
   length = strip.numPixels();
-  state = new uint32_t*[length];
+  state = new uint32_t[length];
   for (int i = 0; i < length; i++)
   {
     state[i] = 0;
@@ -33,7 +33,7 @@ void StripController::set(uint16_t index, uint8_t red, uint8_t green, uint8_t bl
   if (index >= length)
     return;
 
-  state[index] = (red << 16) + (green << 8) + (blue);
+  state[index] = ((uint32_t)red << 16) | ((uint32_t)green << 8) | blue;
 
   green = (green * GREEN_CORRECTION) / 100;
   blue = (blue * BLUE_CORRECTION) / 100;

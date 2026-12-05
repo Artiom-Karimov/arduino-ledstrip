@@ -19,7 +19,7 @@ public:
   void mode() override;
 
 protected:
-  StripController strip;
+  StripController &strip;
   uint16_t length;
   uint16_t selectedPixel;
   uint32_t colors[FLOW_COLORS_TOTAL];

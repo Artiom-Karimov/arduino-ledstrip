@@ -42,7 +42,7 @@ void loop() {
   readModeButton();
   readAuxButton();
   effects.step();
-  delay(20);
+  delay(10);
 }
 
 void readEffectButton() {

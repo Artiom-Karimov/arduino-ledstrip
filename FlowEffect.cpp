@@ -20,6 +20,9 @@ FlowEffect::FlowEffect(StripController &stripController)
 
 void FlowEffect::step()
 {
+  if (shouldSkipSlow())
+    return;
+
   strip.set(selectedPixel, colors[selectedColor]);
   nextPixel();
   strip.show();

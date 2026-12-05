@@ -19,5 +19,5 @@ class StripController {
   protected:
     Adafruit_NeoPixel strip;
     uint16_t length;
-    uint32_t **state;
+    uint32_t *state;
 };

@@ -26,6 +26,9 @@ RandomJumpEffect::RandomJumpEffect(StripController &stripController)
 
 void RandomJumpEffect::step()
 {
+  if (shouldSkipSlow())
+    return;
+
   if (++stepCounter < stepMultiplier)
     return;
 

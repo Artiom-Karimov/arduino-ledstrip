@@ -34,7 +34,7 @@ protected:
     uint8_t end;
   };
 
-  StripController strip;
+  StripController &strip;
   uint16_t length;
   uint8_t currentMode;
   uint8_t stepCounter;
